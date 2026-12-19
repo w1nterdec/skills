@@ -29,6 +29,10 @@ npx skills use w1nterdec/skills@closed-loop-iteration
 - **[deliver-copyable-links-and-qr-codes](skills/deliver-copyable-links-and-qr-codes/SKILL.md)** — 链接以可复制纯文本写进正文交付，QR 码方形原图且解码验证后才发。触发：你说「把链接发我」「要二维码」，或上次交付的链接/二维码导入失败时。
 - **[verify-service-recommendations](skills/verify-service-recommendations/SKILL.md)** — 推荐服务前先打开链接实测、查带日期的证据与客户端兼容性，不拿榜单凑数、不信自称年份。触发：你问「推荐」「哪家好」「靠谱吗」时。
 
+### Agent 运维
+
+- **[soul-repo-init](skills/soul-repo-init/SKILL.md)** — 读取并 init 一个 agent 的 soul/备份仓库：只读梳理结构、诊断 SOUL 缺什么、备升级稿与恢复清单；个人档案只确认存在不读内容，推送覆盖远程前先确认。触发：你说「读 soul」「init soul」「灵魂仓库」时。
+
 <details>
 <summary>手动安装（不用 CLI）</summary>
 

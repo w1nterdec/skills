@@ -1,0 +1,5 @@
+name: soul-repo-init
+title: "Soul repo init"
+description: "Use when the user asks to read, initialize, audit, or restore an agent soul/backup repository (SOUL.md, memories, skills, sync/restore scripts), or says 读 soul, init soul, 灵魂仓库, or agent 备份仓. Skip for editing a single persona line the user dictates verbatim."
+category: "Work and knowledge"
+include_in_prompt: false
