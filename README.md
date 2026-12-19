@@ -1,62 +1,48 @@
-<div align="center">
+# skills
 
-# skills · Agent Skills
+[![skills.sh](https://skills.sh/b/w1nterdec/skills)](https://skills.sh/w1nterdec/skills)
 
-**把工作流程沉淀成可复用的纪律，而不是每次重新交代。**
+Agent Skills 集合，遵循 [agentskills.io](https://agentskills.io/specification) 开放标准，同一份文件夹可在 Muse、Hermes、Claude Code、Codex 间迁移——把协作纪律沉淀成可复用的流程，让个人 agent 从推信息走向真正跑事情。
 
-[![Agent Skills](https://img.shields.io/badge/Agent_Skills-open_standard-2f7fb8)](https://agentskills.io/specification)
-[![License](https://img.shields.io/badge/License-MIT-5aa9d6)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-4-8fc7e8)](#目录)
+## Quick Start
 
-闭环迭代 · 审计 · 质检 · 交付
+```bash
+# 全装
+npx skills add w1nterdec/skills
 
-[目录](#目录) · [安装](#安装) · [展望](#展望) · [License](#license)
+# 只装一个
+npx skills add w1nterdec/skills --skill closed-loop-iteration
 
-</div>
-
----
-
-这是我日常与 AI agent 协作时沉淀的 **Agent Skills** 集合，遵循 [agentskills.io](https://agentskills.io/specification) 开放标准，同一份 skill 文件夹可在 Muse、Hermes、Claude Code、Codex 等支持该标准的 agent 间直接迁移。每个 skill 都来自一次真实的失败或返工，写的是**纪律**而不是技巧：先定案、再审计、后改进；证据先于结论；不凑数、不护短。
-
-> 方向：让个人 agent 从「推信息」走向「真正跑事情」——流程先行，工具随后，数据留在自己的设备上。
+# 免安装试跑（不写入任何目录）
+npx skills use w1nterdec/skills@closed-loop-iteration
+```
 
 ## 目录
 
-| Skill | 用途 | 触发场景 |
-| --- | --- | --- |
-| [closed-loop-iteration](skills/closed-loop-iteration/) | 提问定案 → 审计方案 → 审计后改进，至少三轮；含多 agent 辩论与站点质检变体、链接/Feed 检查脚本 | 优化迭代、质检、审计方案、辩论 |
-| [browser-verification-blocks](skills/browser-verification-blocks/) | 浏览器任务被人机验证拦下时停手交接，不反复重试 | 验证码、人机验证、浏览器卡住 |
-| [deliver-copyable-links-and-qr-codes](skills/deliver-copyable-links-and-qr-codes/) | 链接以可复制纯文本交付，QR 码方形且解码验证后才发 | 发链接、二维码、导入配置 |
-| [verify-service-recommendations](skills/verify-service-recommendations/) | 推荐服务前先打开链接、查日期证据与兼容性，不拿榜单凑数 | 推荐、哪家好、靠谱吗 |
+### 流程纪律
 
-## 安装
+- **[closed-loop-iteration](skills/closed-loop-iteration/SKILL.md)** — 提问定案 → 审计方案 → 审计后改进，至少三轮往回推；含多 agent 立场辩论、红队与监督、站点质检变体和链接/Feed 检查脚本。触发：你说「闭环迭代」「辩论」「审计方案」「质检」或安排多轮优化时。
 
-用 skills CLI 安装（支持 75+ agent）：
+### 交付与验证
 
-```bash
-npx skills add w1nterdec/skills
-# 只装一个：
-npx skills add w1nterdec/skills --skill closed-loop-iteration
-```
+- **[browser-verification-blocks](skills/browser-verification-blocks/SKILL.md)** — 浏览器任务被人机验证拦下时停手交接，不反复重试、不换方式绕。触发：你说「验证码」「人机验证」「浏览器卡住了」，或任务停在验证页时。
+- **[deliver-copyable-links-and-qr-codes](skills/deliver-copyable-links-and-qr-codes/SKILL.md)** — 链接以可复制纯文本写进正文交付，QR 码方形原图且解码验证后才发。触发：你说「把链接发我」「要二维码」，或上次交付的链接/二维码导入失败时。
+- **[verify-service-recommendations](skills/verify-service-recommendations/SKILL.md)** — 推荐服务前先打开链接实测、查带日期的证据与客户端兼容性，不拿榜单凑数、不信自称年份。触发：你问「推荐」「哪家好」「靠谱吗」时。
 
-手动安装：把 `skills/<name>/` 整个文件夹复制到你的 agent 的 skills 目录即可，例如：
+<details>
+<summary>手动安装（不用 CLI）</summary>
 
-```bash
-# Muse
-cp -r skills/closed-loop-iteration ~/workspace/custom-skills/
-# Hermes
-cp -r skills/closed-loop-iteration ~/.hermes/skills/
-# Claude Code
-cp -r skills/closed-loop-iteration ~/.claude/skills/
-```
+把 `skills/<name>/` 整个文件夹复制到对应 agent 的 skills 目录：
+
+| Agent | 路径 |
+| --- | --- |
+| Muse | `~/workspace/custom-skills/<name>/` |
+| Hermes | `~/.hermes/skills/<name>/` |
+| Claude Code | `~/.claude/skills/<name>/` |
 
 每个 skill 的 `SKILL.md` 带标准 YAML frontmatter（`name` 与目录一致、`description` 只写触发条件）；`skill.yaml` 是 Muse 本地格式的兼容双写，其他 agent 可忽略。
 
-## 展望
-
-- 闭环迭代补评估测试：用压力场景验证 skill 真的改变 agent 行为，而不是写了个寂寞。
-- 质检脚本继续扩：结构化数据解析、统计数字复算，服务博客与主页的定期维护自动化。
-- 新 skill 只在真实失败出现时新增——没有返工，就没有新纪律。
+</details>
 
 ## License
 
