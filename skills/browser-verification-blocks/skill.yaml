@@ -1,0 +1,5 @@
+name: browser-verification-blocks
+title: Browser Tasks Blocked by Human Verification
+description: "Use when a live browser task hits a human-verification challenge (captcha, checkbox, 'verify you are human') or ends stuck on a verification page, or the user says 验证码, 人机验证, or 浏览器卡住了."
+category: Work and knowledge
+include_in_prompt: true

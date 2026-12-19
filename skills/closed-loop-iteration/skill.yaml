@@ -1,0 +1,5 @@
+name: closed-loop-iteration
+title: "Closed-loop iteration"
+description: "Use when the user asks for iterative optimization, a quality pass, hardening, multi-round review, or multi-agent debate of a deliverable (site, README, plan, document, codebase), or says 闭环迭代, 辩论, 审计方案, 质检, or 优化迭代. Skip for one-shot factual answers and single quick fixes with no review loop."
+category: "Work and knowledge"
+include_in_prompt: false

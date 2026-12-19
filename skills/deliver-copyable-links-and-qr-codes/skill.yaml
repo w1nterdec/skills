@@ -1,0 +1,5 @@
+name: deliver-copyable-links-and-qr-codes
+title: Deliver Copyable Links and QR Codes
+description: "Use when delivering a link or QR code the user must copy, scan, or import on another device, when the user asks 把链接发我 or 要二维码, or when a previous link/QR delivery failed to import or scan."
+category: Work and knowledge
+include_in_prompt: true

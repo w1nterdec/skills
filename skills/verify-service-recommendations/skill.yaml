@@ -1,0 +1,5 @@
+name: verify-service-recommendations
+title: Verify Service Recommendations Before Recommending Them
+description: "Use before recommending any external service, subscription, provider, VPN/airport, or paid tool, or when the user asks 推荐, 哪家好, or 靠谱吗 about a service. Skip for products with a dedicated shopping skill."
+category: Work and knowledge
+include_in_prompt: true
